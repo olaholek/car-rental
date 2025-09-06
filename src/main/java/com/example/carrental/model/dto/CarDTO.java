@@ -1,7 +1,10 @@
 package com.example.carrental.model.dto;
 
+import lombok.Builder;
+
 import java.math.BigDecimal;
 
+@Builder
 public class CarDTO {
 
     private Long id;

@@ -1,12 +1,21 @@
 package com.example.carrental.model.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NoArgsConstructor
+@Builder
+@Table(name = "Cars")
+@AllArgsConstructor
+@Data
 public class Car {
 
     @Id

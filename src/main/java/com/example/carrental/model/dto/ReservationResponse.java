@@ -1,8 +1,11 @@
 package com.example.carrental.model.dto;
 
+import lombok.Builder;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Builder
 public class ReservationResponse {
 
     private Long id;
