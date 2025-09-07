@@ -39,7 +39,7 @@ public class ReservationService {
             throw new InvalidDatesException("Start date and end date cannot be past dates");
         }
 
-        if (request.getEndDate().isBefore(request.getStartDate())) {
+        if (!request.getEndDate().isAfter(request.getStartDate())) {
             throw new InvalidDatesException("Start date must be before end date");
         }
 

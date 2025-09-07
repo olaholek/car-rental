@@ -1,11 +1,9 @@
 package com.example.carrental.model.dto;
 
 import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
 
 import java.time.LocalDate;
 
-@Getter
 public class ReservationRequest {
 
     @NotNull
@@ -19,4 +17,35 @@ public class ReservationRequest {
     @NotNull
     private Long carId;
 
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public Long getCarId() {
+        return carId;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public void setCarId(Long carId) {
+        this.carId = carId;
+    }
 }

@@ -14,42 +14,42 @@ public class ReservationMapper {
         if (reservationRequest == null) {
             return null;
         }
-        return Reservation.builder()
-                .amountOfDays(amountOfDays)
-                .startDate(reservationRequest.getStartDate())
-                .endDate(reservationRequest.getEndDate())
-                .price(price)
-                .car(carToReserve)
-                .userId(reservationRequest.getUserId())
-                .build();
+        Reservation reservation = new Reservation();
+        reservation.setAmountOfDays(amountOfDays);
+        reservation.setStartDate(reservationRequest.getStartDate());
+        reservation.setEndDate(reservationRequest.getEndDate());
+        reservation.setPrice(price);
+        reservation.setCar(carToReserve);
+        reservation.setUserId(reservationRequest.getUserId());
+        return reservation;
     }
 
     public static ReservationResponse mapToResponse(Reservation entity) {
         if (entity == null) {
             return null;
         }
-        return ReservationResponse.builder()
-                .id(entity.getId())
-                .startDate(entity.getStartDate())
-                .endDate(entity.getEndDate())
-                .price(entity.getPrice())
-                .amountOfDays(entity.getAmountOfDays())
-                .userId(entity.getUserId())
-                .car(mapCarToDTO(entity.getCar()))
-                .build();
+        ReservationResponse response = new ReservationResponse();
+        response.setId(entity.getId());
+        response.setStartDate(entity.getStartDate());
+        response.setEndDate(entity.getEndDate());
+        response.setPrice(entity.getPrice());
+        response.setAmountOfDays(entity.getAmountOfDays());
+        response.setUserId(entity.getUserId());
+        response.setCar(mapCarToDTO(entity.getCar()));
+        return response;
     }
 
     private static CarDTO mapCarToDTO(Car car) {
         if (car == null) {
             return null;
         }
-        return CarDTO.builder()
-                .id(car.getId())
-                .brand(car.getBrand())
-                .pricePerDay(car.getPricePerDay())
-                .model(car.getModel())
-                .year(car.getYear())
-                .type(car.getType().toString())
-                .build();
+        CarDTO carDto = new CarDTO();
+        carDto.setId(car.getId());
+        carDto.setBrand(car.getBrand());
+        carDto.setPricePerDay(car.getPricePerDay());
+        carDto.setModel(car.getModel());
+        carDto.setYear(car.getProductionYear());
+        carDto.setType(car.getType() != null ? car.getType().name() : null);
+        return carDto;
     }
 }
